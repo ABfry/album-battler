@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const userId = request.cookies.get("userId")?.value;
   const { pathname } = request.nextUrl;
 
@@ -28,7 +28,7 @@ export function middleware(request: NextRequest) {
 }
 
 // Matcher: 静的リソースを完全除外 (API, _next, 画像ファイル)
-// Middleware: 認証が必要なページの動的制御
+// Proxy: 認証が必要なページの動的制御
 export const config = {
   matcher: [
     /*
